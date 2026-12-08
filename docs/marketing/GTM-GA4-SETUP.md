@@ -52,6 +52,16 @@ The Meta Pixel `Lead` event is fired by the site code on every successful form. 
 
 Open tagmanager.google.com, then the container.
 
+### 2.0 Fast path: import the ready-made container
+
+`docs/marketing/gtm-container-import.json` holds every variable, trigger and tag from sections 2.1 to 2.3 (except the Google Ads conversion tag, which needs a label from Google Ads first).
+
+1. First look at **Tags**. If a Google Tag or GA4 Configuration tag for `G-WY9P52RGQG` already exists, note its name: after the import you will keep only one of the two.
+2. Go to **Admin**, then **Import Container**, choose the file, pick the **Default Workspace**, then **Merge** and **Rename conflicting tags, triggers and variables**.
+3. Check the preview (it lists what will be added) and **Confirm**.
+4. If step 1 found an existing GA4 tag, delete either it or the imported `Google Tag - GA4`, so only one remains. Two tags count every page view twice.
+5. Continue with 2.4 (consent) and 2.5 (test and publish).
+
 ### 2.1 Variables (Variables, then User-Defined, then New, then Data Layer Variable)
 
 Create one Data Layer Variable for each of these names; name each variable `DLV - <name>`:
