@@ -1,7 +1,7 @@
 // Central analytics helpers.
 //
 // Every event is pushed to window.dataLayer so Google Tag Manager
-// (container GTM-NKQQRS9K) stays the single place where GA4, Google Ads
+// (container GTM-KXHNSKRJ) stays the single place where GA4, Google Ads
 // and other tags are configured. See docs/marketing/GTM-GA4-SETUP.md for
 // the matching tags, triggers and variables.
 //

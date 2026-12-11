@@ -6,11 +6,27 @@ Step-by-step setup for Google Tag Manager, Google Analytics 4, Search Console, B
 
 | Tool | ID | Where |
 |---|---|---|
-| Google Tag Manager | `GTM-NKQQRS9K` | `public/index.html` |
+| Google Tag Manager | `GTM-KXHNSKRJ` | `public/index.html` |
 | GA4 measurement ID | `G-WY9P52RGQG` | configure **inside GTM only** |
 | Google Ads | `AW-17983648844` | `public/index.html` (gtag config) |
 | Meta Pixel | `759293260583820` | `public/index.html` |
 | Search Console verification | meta tag + `public/googleb3569abc01a6cdec.html` | keep both |
+
+**Which Google account owns what (December 2026)**
+
+GTM-KXHNSKRJ and GA4 G-WY9P52RGQG both belong to the business's own Google account, the one that also owns Search Console. Set up every tag, conversion and report under that account.
+
+Until December 2026 the site loaded a different container, `GTM-NKQQRS9K`, which sent page views to GA4 `G-RHQZB6QR3D`. Neither belongs to the business's Google accounts: the container was added with the very first upload of the site in May 2026, so it most likely belongs to the developer account that built it. Its visit history stays there and does not move to G-WY9P52RGQG.
+
+### Switching containers without losing visits
+
+The code change is already on the branch. Follow this order, because the site records nothing in GA4 between deploying the code and publishing the new container:
+
+1. In GTM-KXHNSKRJ, import `docs/marketing/gtm-container-import.json` (section 2.0), but do not publish yet.
+2. Open the branch's Vercel preview URL in GTM **Preview** and check the events (section 2.5).
+3. **Publish** the container.
+4. Merge the branch into `main`, which deploys it to production.
+5. Within an hour, GA4 **Realtime** for G-WY9P52RGQG shows visitors.
 
 ---
 
@@ -48,7 +64,7 @@ The Meta Pixel `Lead` event is fired by the site code on every successful form. 
 
 ---
 
-## 2. Google Tag Manager (container GTM-NKQQRS9K)
+## 2. Google Tag Manager (container GTM-KXHNSKRJ)
 
 Open tagmanager.google.com, then the container.
 
