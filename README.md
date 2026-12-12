@@ -1,6 +1,6 @@
 # Secure Ledgers Solutions
 
-Website for [secureledgerssolutions.com](https://secureledgerssolutions.com), built with React (Create React App), Tailwind CSS and React Router.
+Website for [secureledgerssolutions.com](https://www.secureledgerssolutions.com), built with React (Create React App), Tailwind CSS and React Router.
 
 ## Repository and deployment
 
@@ -35,5 +35,7 @@ npm test         # tests in watch mode
 Tracking is set up through Google Tag Manager. See `docs/marketing/GTM-GA4-SETUP.md` for the events and parameters, and import `docs/marketing/gtm-container-import.json` into the GTM container to create the tags and triggers.
 
 ## SEO
+
+The site's main address is **https://www.secureledgerssolutions.com**: Vercel redirects the non-www address to it. Write every absolute URL (canonical tags, structured data, sitemap, robots.txt, `llms.txt`) with `www.`, so none of them points at a redirect. The base URL lives in `src/seo/site.js` (`SITE_URL`).
 
 Keep `public/sitemap.xml` in step with the routes in `src/App.js`: add a `<loc>` for every new public page.

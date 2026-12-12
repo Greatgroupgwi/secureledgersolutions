@@ -3,7 +3,7 @@
 // place so every page, the footer and Google Business Profile stay identical
 // (consistent NAP data is a local-SEO ranking factor).
 
-export const SITE_URL = "https://secureledgerssolutions.com";
+export const SITE_URL = "https://www.secureledgerssolutions.com";
 export const SITE_NAME = "Secure Ledger Solutions";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const LOGO_URL = `${SITE_URL}/favicon_black.png`;

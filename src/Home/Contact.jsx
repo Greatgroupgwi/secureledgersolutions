@@ -46,7 +46,7 @@ export default function ContactServicePage() {
           "@type": "ContactPage",
           "name": "Contact Secure Ledger Solutions",
           "description": "Contact Secure Ledger Solutions about crypto recovery help or crypto consulting.",
-          "url": "https://secureledgerssolutions.com/contact-us",
+          "url": "https://www.secureledgerssolutions.com/contact-us",
           "mainEntity": organizationSchema
 }];
   const form = useRef();
@@ -109,8 +109,8 @@ export default function ContactServicePage() {
       <SEO
         title="Contact Us: Crypto Recovery & Consulting | Secure Ledger Solutions"
         description="Stuck withdrawal, frozen account, scam, lost wallet or an investing question? Contact Secure Ledger Solutions. We never ask for seed phrases or passwords."
-        url="https://secureledgerssolutions.com/contact-us"
-        image="https://secureledgerssolutions.com/og-image.jpg"
+        url="https://www.secureledgerssolutions.com/contact-us"
+        image="https://www.secureledgerssolutions.com/og-image.jpg"
         schema={schema}
       />
       <section className="bg-ink-50 bg-grid-faint">

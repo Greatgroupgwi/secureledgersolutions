@@ -16,17 +16,27 @@ Step-by-step setup for Google Tag Manager, Google Analytics 4, Search Console, B
 
 GTM-KXHNSKRJ and GA4 G-WY9P52RGQG both belong to the business's own Google account, the one that also owns Search Console. Set up every tag, conversion and report under that account.
 
-Until December 2026 the site loaded a different container, `GTM-NKQQRS9K`, which sent page views to GA4 `G-RHQZB6QR3D`. Neither belongs to the business's Google accounts: the container was added with the very first upload of the site in May 2026, so it most likely belongs to the developer account that built it. Its visit history stays there and does not move to G-WY9P52RGQG.
+What the site sent before this change, checked against the live Google scripts on 12 December 2026:
 
-### Switching containers without losing visits
+- **GTM-NKQQRS9K** (the container the site loaded until December 2026) is published but **empty**: no tags, so it never sent anything. It was added with the very first upload of the site in May 2026, so it most likely belongs to the developer account that built it.
+- **GA4 G-RHQZB6QR3D** receives the site's page views through the **Google Ads tag**, not through Tag Manager. In Google's tag settings, Google Ads `AW-17983648844` and `G-RHQZB6QR3D` are combined into one Google tag, `GT-WR9FSKPK`, and the two are linked. Because `public/index.html` loads the Ads tag, every page view goes to G-RHQZB6QR3D. Its owner is whoever set up that Google Ads account.
+- **G-WY9P52RGQG** received nothing: the page loaded the gtag.js library with that ID but never configured it.
 
-The code change is already on the branch. Follow this order, because the site records nothing in GA4 between deploying the code and publishing the new container:
+### Switching containers
 
-1. In GTM-KXHNSKRJ, import `docs/marketing/gtm-container-import.json` (section 2.0), but do not publish yet.
-2. Open the branch's Vercel preview URL in GTM **Preview** and check the events (section 2.5).
-3. **Publish** the container.
-4. Merge the branch into `main`, which deploys it to production.
-5. Within an hour, GA4 **Realtime** for G-WY9P52RGQG shows visitors.
+Swapping GTM-NKQQRS9K for GTM-KXHNSKRJ loses no data, because both containers are empty. Page views keep flowing to G-RHQZB6QR3D through the Ads tag either way.
+
+1. In GTM-KXHNSKRJ, import `docs/marketing/gtm-container-import.json` (section 2.0).
+2. Test it in **Preview** (section 2.5), then **Publish**.
+3. Within an hour, GA4 **Realtime** for G-WY9P52RGQG shows visitors.
+
+### Bringing Google Ads under the same account
+
+To have everything under the business's account, the Google Ads account `AW-17983648844` must be too:
+
+1. Whoever administers that Ads account adds the business's Google account as an **Admin** (Google Ads, then Admin, then Access and security).
+2. To stop sending page views to G-RHQZB6QR3D, open Google Ads, then Tools, then Data manager, then **Google tag**, and remove `G-RHQZB6QR3D` as a destination of the combined tag `GT-WR9FSKPK`. Its past visit history stays in G-RHQZB6QR3D: ask its owner for access to keep reading it.
+3. Link Google Ads to G-WY9P52RGQG (GA4 Admin, then Product links, then Google Ads links) and create the lead conversion from section 6.2.
 
 ---
 
@@ -34,8 +44,8 @@ The code change is already on the branch. Follow this order, because the site re
 
 Deploy the `claude/pensive-hawking-bsnu9a` branch (or merge it into the deployed branch), then confirm:
 
-- `https://secureledgerssolutions.com/sitemap.xml` lists 34 URLs, including `/crypto-recovery`, `/crypto-consulting`, `/case-review` and the nine service pages.
-- `https://secureledgerssolutions.com/llms.txt` loads.
+- `https://www.secureledgerssolutions.com/sitemap.xml` lists 34 URLs, including `/crypto-recovery`, `/crypto-consulting`, `/case-review` and the nine service pages.
+- `https://www.secureledgerssolutions.com/llms.txt` loads.
 - Opening `/how-to-sell-large-amounts-of-bitcoin-otc` directly (not by clicking) loads the article. If it shows a blank page or a server 404, the host is not rewriting unknown paths to `index.html`. Fix the rewrite rule on the host before anything else.
 
 ---
@@ -168,7 +178,7 @@ Admin settings:
 ## 4. Google Search Console
 
 1. **Add a Domain property** (recommended): go to search.google.com/search-console, then Add property, then Domain, then `secureledgerssolutions.com`, and add the TXT record at your DNS provider. This covers http, https, www and every subdomain. Keep the existing URL-prefix verification (meta tag and HTML file) as well.
-2. **Sitemaps**: submit `https://secureledgerssolutions.com/sitemap.xml`. Remove any old sitemap entries that return errors.
+2. **Sitemaps**: submit `https://www.secureledgerssolutions.com/sitemap.xml`. Remove any old sitemap entries that return errors.
 3. **URL Inspection, then Request indexing** for:
    - `/`
    - `/how-to-sell-large-amounts-of-bitcoin-otc`
@@ -235,7 +245,7 @@ A disapproved ad is recoverable; a suspended account often is not. If in doubt, 
 2. **Primary category**: pick the closest true match, for example *Consultant* or *Financial consultant*. Add secondary categories only if they are true. Do not choose a category that implies you are a law firm, a bank or a licensed investment adviser unless you are.
 3. Enter the address, or choose service area: list the cities and regions you actually serve.
 4. **Phone**: add a direct business number. The website currently shows no phone number; adding one to the footer and contact page as well improves both trust and conversions.
-5. **Website**: `https://secureledgerssolutions.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
+5. **Website**: `https://www.secureledgerssolutions.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp`
 6. **Verify**: Google usually asks for a video showing the signage, the office and proof of management (keys, business documents). Prepare these first.
 
 ### 7.3 Ready-to-paste content
